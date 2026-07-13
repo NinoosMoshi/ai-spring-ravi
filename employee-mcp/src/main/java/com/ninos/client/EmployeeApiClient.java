@@ -14,25 +14,29 @@ public class EmployeeApiClient {
 
     private final RestClient restClient;
 
-    public List<Map<String,Object>> getAllEmployee() {
+    public List<Map<String, Object>> getAllEmployee() {
         return restClient.get()
                 .uri("http://localhost:8081/employees")
                 .retrieve()
-                .body(new ParameterizedTypeReference<List<Map<String, Object>>>() {});
+                .body(new ParameterizedTypeReference<List<Map<String, Object>>>() {
+                });
     }
 
-    public List<Map<String,Object>> getEmployeeById(Long employeeId) {
+
+    public Map<String, Object> getEmployeeById(Long employeeId) {
         return restClient.get()
-                .uri("http://localhost:8081/employees/{employeeId}",employeeId)
+                .uri("http://localhost:8081/employees/{employeeId}", employeeId)
                 .retrieve()
-                .body(new ParameterizedTypeReference<List<Map<String, Object>>>() {});
+                .body(new ParameterizedTypeReference<Map<String, Object>>() {
+                });
     }
 
-    public List<Map<String,Object>> getEmployeeByDepartment(String department) {
+    public List<Map<String, Object>> getEmployeeByDepartment(String department) {
         return restClient.get()
-                .uri("http://localhost:8081/employees/department/{department}",department)
+                .uri("http://localhost:8081/employees/department/{department}", department)
                 .retrieve()
-                .body(new ParameterizedTypeReference<List<Map<String, Object>>>() {});
+                .body(new ParameterizedTypeReference<List<Map<String, Object>>>() {
+                });
     }
 
 

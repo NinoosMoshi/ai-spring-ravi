@@ -14,22 +14,22 @@ public class EmployeeTools {
 
     private final EmployeeApiClient employeeApiClient;
 
-    @Tool(name="get_all_employees",description = "Get All Employees From the company")
+    @Tool(name = "get_all_employees", description = "Get All Employees From the company")
     public List<Map<String, Object>> getAllEmployees() {
         System.out.println("Ninoos Get All Employee From the company");
         return employeeApiClient.getAllEmployee();
     }
 
-    @Tool(name = "get_employee_by_id",description = "Get Employee details by employee ID")
-    public List<Map<String, Object>> getEmployeeById(Long employeeId) {
+
+    @Tool(name = "get_employee_by_id", description = "Get Employee details by employee ID")
+    public Map<String, Object> getEmployeeById(Long employeeId) {
         return employeeApiClient.getEmployeeById(employeeId);
     }
 
-    @Tool(name = "get_employee_by_department",description = "Get Employee by Department name")
+    @Tool(name = "get_employee_by_department", description = "Get Employee by Department name")
     public List<Map<String, Object>> getEmployeeByDepartment(String department) {
         return employeeApiClient.getEmployeeByDepartment(department);
     }
-
 
 
 }

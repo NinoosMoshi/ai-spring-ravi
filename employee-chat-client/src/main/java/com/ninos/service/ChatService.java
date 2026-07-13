@@ -24,7 +24,7 @@ public class ChatService {
             Available tools:
             - get_all_employees (or get-all-employees) - list all employees
             - get_employee_by_id (or get-employee-by-id) - one employee by numeric id
-            - get_employees_by_department (or get-employees-by-department) - filter by department
+            - get_employee_by_department (or get-employee-by-department) - filter by department
             
             after receiving tool results, summarize the data clearly for the user.
             if the tool returns an empty list, say no employees were found.
